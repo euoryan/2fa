@@ -1,0 +1,176 @@
+/* Tokens e base do molde de ferramenta avulsa. Importado por src/app.css; não é servido sozinho. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Valores do Pegasus como o Next os entrega compilados, em lab(). Com oklch o color-mix das variantes
+   recalcularia o matiz dos cinzas e o destrutivo escuro sairia roxo em vez de vermelho. */
+:root {
+  color-scheme: light;
+  --marca: lab(25.252% .0968427 -27.9535);
+  --link: lab(36.5026% 1.84506 -41.7309);
+  --texto-prosa: oklch(0.3 0.006 260);
+  --background: lab(99.768% 0 0);
+  --foreground: lab(3.68927% -.135548 -1.17013);
+  --card: lab(100% 0 0);
+  --card-foreground: lab(2.74494% -.108846 -.965139);
+  --popover: lab(100% 0 0);
+  --popover-foreground: lab(3.68927% -.135548 -1.17013);
+  --primary: var(--marca);
+  --primary-foreground: lab(98.84% 0 0);
+  --secondary: lab(94.7707% -.162184 -1.12435);
+  --secondary-foreground: lab(6.18107% -.197634 -1.63932);
+  --muted: lab(94.7707% -.162184 -1.12435);
+  --muted-foreground: lab(38.4935% -.399068 -2.97947);
+  --accent: lab(93.2596% -.214845 -1.49838);
+  --accent-foreground: lab(3.03919% -.117414 -1.03128);
+  --destructive: lab(48.4493% 77.4328 61.5452);
+  --acao-perigosa: color-mix(in oklch, var(--destructive) 82%, var(--foreground));
+  --border: #dee0e2;
+  --input: #d4d6d8;
+  --ring: var(--marca);
+  --radius: 0.5rem;
+  --sucesso: #187c49;
+  --sucesso-suave: #daf7e3;
+  --atencao: #a96b00;
+  --atencao-suave: #fff0d1;
+  --perigo-suave: #ffe8e5;
+}
+
+[data-theme=dark] {
+  color-scheme: dark;
+  --marca: lab(81.3836% -3.92833 -14.0675);
+  --link: lab(76.6389% -6.29157 -25.9849);
+  --texto-prosa: oklch(0.84 0.005 268);
+  --background: lab(4.26922% -.00248849 -1.03576);
+  --foreground: lab(93.6093% .0089407 -.760365);
+  --card: lab(7.42019% -.00315905 -1.85626);
+  --card-foreground: lab(97.0894% .00885129 -.760376);
+  --popover: lab(11.3442% -.00277907 -2.25709);
+  --popover-foreground: lab(94.7693% .00891089 -.760365);
+  --primary-foreground: lab(6.90795% .518046 -17.3163);
+  --secondary: lab(12.394% -.00979006 -1.88485);
+  --secondary-foreground: lab(94.1893% .00891089 -.760365);
+  --muted: lab(11.5819% -.00890344 -1.88438);
+  --muted-foreground: lab(61.69% -.0320077 -2.27318);
+  --accent: lab(17.0287% -.0106096 -2.2612);
+  --accent-foreground: lab(97.6693% .00885129 -.760388);
+  --destructive: lab(63.7053% 60.745 31.3109);
+  --acao-perigosa: var(--destructive);
+  --border: lab(100% 0 0 / .095);
+  --input: lab(100% 0 0 / .13);
+  --sucesso: lab(73.8619% -41.1807 21.1978);
+  --sucesso-suave: lab(19.5805% -19.113 9.85245);
+  --atencao: lab(76.888% 11.458 50.9953);
+  --atencao-suave: lab(21.0686% 7.92795 26.2395);
+  --perigo-suave: lab(18.1126% 21.9566 12.6385);
+}
+
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-marca: var(--marca);
+  --color-destructive: var(--destructive);
+  --color-acao-perigosa: var(--acao-perigosa);
+  --color-link: var(--link);
+  --color-texto-prosa: var(--texto-prosa);
+  --color-perigo-suave: var(--perigo-suave);
+  --color-sucesso: var(--sucesso);
+  --color-sucesso-suave: var(--sucesso-suave);
+  --color-atencao: var(--atencao);
+  --color-atencao-suave: var(--atencao-suave);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 1.6px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: color-mix(in oklch, var(--muted-foreground) 45%, transparent) transparent;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--marca) 22%, transparent);
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  input,
+  select,
+  textarea {
+    caret-color: var(--marca);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
