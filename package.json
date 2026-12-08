@@ -1,0 +1,14 @@
+{
+  "name": "2fa",
+  "private": true,
+  "description": "Gerador de código 2FA (TOTP) no navegador, com histórico local.",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "css": "tailwindcss -i src/app.css -o assets/css/app.css --minify",
+    "css:watch": "tailwindcss -i src/app.css -o assets/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

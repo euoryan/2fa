@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UjkOj/KW5mQXJaJExdYO0sjbcz9yccJGOr4a+AR5DM8=' 'sha256-YfWzJMfdgcM3xpwsaid68dGpTM/DRjJD7E1vtTcx2oI='; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Docs · Gerador de código 2FA | euoryan</title>
+  <meta name="description" content="Gera o código de 6 dígitos da verificação em duas etapas a partir da chave secreta. Tudo acontece no seu navegador.">
+  <link rel="canonical" href="https://euoryan.com/2fa/docs/">
+  <meta name="theme-color" content="#fefefe" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script>
+    (function () {
+      var p = 'system';
+      try { p = localStorage.getItem('theme_preference') || 'system'; } catch (e) {}
+      var t = p === 'light' || p === 'dark' ? p
+        : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/app.css?v=4">
+  <script type="importmap">
+    {
+      "imports": {
+        "molde/ui": "../assets/js/molde/ui.js?v=3",
+        "molde/tema": "../assets/js/molde/tema.js?v=3",
+        "molde/menu": "../assets/js/molde/menu.js?v=3"
+      }
+    }
+  </script>
+  <script type="module" src="../assets/js/molde/docs.js?v=3"></script>
+</head>
+<body class="flex min-h-dvh flex-col">
+  <a href="#conteudo" class="btn btn-contorno sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50">Pular para o conteúdo</a>
+
+  <!-- molde: cabeçalho (docs) -->
+  <header class="border-b pt-[env(safe-area-inset-top)]">
+    <div class="casca flex h-14 items-center justify-between">
+      <div class="flex items-end gap-2.5">
+        <div class="relative flex">
+          <button type="button" id="logoBotao" class="-m-1 flex cursor-pointer items-center rounded-md p-1 text-[#1f1f1f] outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:bg-muted dark:text-foreground" aria-haspopup="menu" aria-expanded="false" aria-controls="logoMenu" aria-label="Menu do euoryan" data-dica="Menu">
+            <svg viewBox="0 0 150.83 56" class="block h-5 w-auto fill-current" aria-hidden="true" focusable="false"><path d="M33.09 55.98Q29.92 55.98 27.92 53.71Q25.92 51.45 25.99 47.37L26.07 38.98Q26.14 34.9 25.61 32.78Q25.08 30.67 23.65 29.91Q22.21 29.16 19.42 29.16Q17.76 29.16 16.96 29.76Q16.17 30.37 15.87 31.65L11.48 50.01Q11.11 51.6 11.56 52.2Q12.01 52.81 13.9 53.11L17.23 53.56Q18.28 53.64 18.28 54.39Q18.28 55.3 17.08 55.3H1.06Q0 55.3 0 54.54Q0 53.71 1.51 53.49L3.02 53.26Q4.68 53.03 5.33 52.47Q5.97 51.9 6.27 50.31L16.55 5.89Q16.92 4.3 16.55 3.77Q16.17 3.24 14.66 2.94L13.15 2.64Q12.16 2.41 12.16 1.81Q12.16 0.9 13.52 0.9H28.86Q33.32 0.9 36.27 2.49Q39.21 4.07 40.69 6.72Q42.16 9.36 42.16 12.54Q42.16 16.54 40.12 19.79Q38.08 23.04 34.79 25.27Q31.51 27.5 27.73 28.55Q27.28 28.63 27.24 28.97Q27.2 29.31 27.65 29.54Q29.77 30.67 30.52 32.71Q31.28 34.75 31.28 38.15V45.86Q31.28 50.01 32.19 51.56Q33.09 53.11 34.68 53.11Q35.28 53.11 35.74 52.92Q36.19 52.73 36.95 52.2Q37.55 51.67 38.04 51.9Q38.53 52.13 38.53 52.73Q38.53 53.79 36.95 54.88Q35.36 55.98 33.09 55.98ZM22.06 27.27Q25.84 27.27 29.16 25.23Q32.49 23.19 34.57 19.71Q36.64 16.24 36.64 11.93Q36.64 7.7 34.57 5.24Q32.49 2.79 27.35 2.79Q22.52 2.79 21.76 5.81L17.76 23.11Q16.77 27.27 22.06 27.27Z"/><path d="M46.79 35.73Q46.03 35.73 46.18 34.98L46.41 33.92Q46.56 33.16 47.39 33.16H87.51Q88.19 33.16 88.04 33.92L87.82 34.98Q87.66 35.73 86.91 35.73Z"/><path d="M95.13 55.3Q94.07 55.3 94.07 54.54Q94.07 53.71 95.58 53.49L97.09 53.26Q98.75 53.03 99.36 52.47Q99.96 51.9 100.34 50.31L110.62 5.89Q110.99 4.38 110.62 3.81Q110.24 3.24 108.73 2.94L107.22 2.64Q106.23 2.41 106.23 1.81Q106.23 0.9 107.59 0.9H122.03Q127.09 0.9 130.26 3.7Q133.43 6.49 133.43 10.95Q133.43 15.18 130.41 18.96Q127.39 22.74 122.33 24.47Q121.95 24.55 121.95 24.81Q121.95 25.08 122.33 25.23Q126.26 26.66 128.3 29.84Q130.34 33.01 130.34 37.24Q130.34 42.23 127.69 46.35Q125.05 50.46 120.55 52.88Q116.06 55.3 110.54 55.3ZM115.83 24.25Q119.15 24.25 121.91 22.51Q124.67 20.77 126.33 17.79Q127.99 14.8 127.99 11.25Q127.99 7.25 125.99 5.02Q123.99 2.79 120.44 2.79Q116.51 2.79 115.83 5.81L112.58 20.09Q112.05 22.36 112.81 23.3Q113.56 24.25 115.83 24.25ZM110.77 53.41Q114.77 53.41 117.95 51.26Q121.12 49.1 122.97 45.33Q124.82 41.55 124.82 36.86Q124.82 31.73 122.44 28.93Q120.06 26.14 115.75 26.14Q111.07 26.14 110.24 30.14L106.08 48.2Q104.87 53.41 110.77 53.41Z"/><circle cx="142.43" cy="47.5" r="7.45" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M143.21 52.3Q141.96 52.3 141.02 51.7Q140.08 51.1 139.57 50.02Q139.05 48.94 139.05 47.45Q139.05 46.03 139.62 44.95Q140.18 43.88 141.14 43.29Q142.09 42.7 143.26 42.7Q143.95 42.7 144.47 42.8Q145 42.89 145.4 43.05Q145.6 43.14 145.6 43.32L145.66 45.3Q145.66 45.52 145.45 45.52Q145.27 45.52 145.22 45.35L145.05 44.87Q144.69 43.86 144.23 43.47Q143.76 43.08 143.12 43.08Q141.94 43.08 141.15 44.2Q140.37 45.32 140.37 47.45Q140.37 48.91 140.77 49.91Q141.16 50.91 141.8 51.42Q142.43 51.92 143.14 51.92Q143.9 51.92 144.36 51.56Q144.83 51.2 145.15 50.16L145.35 49.52Q145.4 49.33 145.62 49.35Q145.81 49.38 145.81 49.57L145.74 51.68Q145.74 51.86 145.52 51.95Q145.12 52.11 144.57 52.2Q144.02 52.3 143.21 52.3Z"/></svg>
+          </button>
+          <div id="logoMenu" role="menu" aria-label="euoryan" class="menu menu-padrao absolute left-0 top-full z-40 mt-2 w-60" hidden>
+            <a role="menuitem" tabindex="-1" href="./" aria-current="page">
+              <svg class="lucide lucide-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>
+              Docs
+            </a>
+            <a role="menuitem" tabindex="-1" href="https://euoryan.com/">
+              <svg class="lucide lucide-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              Página inicial
+            </a>
+            <a role="menuitem" tabindex="-1" href="https://euoryan.com/politica/">
+              <svg class="lucide lucide-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+              Privacidade
+            </a>
+          <div class="menu-separador" role="separator"></div>
+          <div class="menu-pe">
+            <p>Gerador de código 2FA</p>
+            <p>Roda no seu navegador. Nada é enviado.</p>
+          </div>
+          </div>
+        </div>
+        <span class="pb-px text-[0.9375rem] leading-none text-muted-foreground/50" aria-hidden="true">/</span>
+        <a href="../" class="link-discreto pb-px text-[0.9375rem] leading-none tracking-[-0.01em]">2fa</a>
+        <span class="pb-px text-[0.9375rem] leading-none text-muted-foreground/50" aria-hidden="true">/</span>
+        <span class="pb-px text-[0.9375rem] font-medium leading-none tracking-[-0.01em] text-foreground/80" aria-current="page">Docs</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="../" class="btn btn-secundario btn-sm !rounded-full px-3"><span>Abrir<span class="max-sm:hidden"> o gerador</span></span></a>
+        <div class="relative">
+        <button type="button" id="temaBotao" class="btn btn-fantasma btn-icone" aria-haspopup="menu" aria-expanded="false" aria-controls="temaMenu" aria-label="Tema" data-dica="Tema">
+          <svg class="lucide lucide-sun" data-icone-tema="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="lucide lucide-moon" data-icone-tema="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        </button>
+        <div id="temaMenu" role="menu" aria-label="Tema" class="menu absolute right-0 top-full z-40 mt-1.5 w-40" hidden>
+          <button type="button" role="menuitemradio" aria-checked="false" data-tema="system" tabindex="-1">
+            <svg class="lucide lucide-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            Sistema
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-tema="light" tabindex="-1">
+            <svg class="lucide lucide-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            Claro
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-tema="dark" tabindex="-1">
+            <svg class="lucide lucide-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+            Escuro
+          </button>
+        </div>
+      </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- docs: corpo no desenho de pagina-doc.tsx do Pegasus, alinhado à esquerda da casca -->
+  <main id="conteudo" class="casca flex-1 pb-16 pt-8 sm:pt-14">
+    <div class="flex gap-16">
+    <article class="w-full max-w-[40rem] min-w-0">
+      <header>
+        <h1 class="text-[1.875rem] leading-9 font-semibold tracking-[-0.022em] text-balance text-foreground">Gerador de código 2FA</h1>
+        <p class="mt-3 text-base leading-7 text-pretty text-texto-prosa">Gera o código de 6 dígitos da verificação em duas etapas a partir da chave secreta. Tudo acontece no seu navegador.</p>
+      </header>
+
+      <details class="group/indice mt-6 border-y border-border xl:hidden">
+        <summary class="flex h-10 cursor-pointer list-none items-center gap-2 text-ui font-medium text-foreground outline-none select-none focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+          <svg class="lucide lucide-chevron-right size-4 text-muted-foreground transition-transform group-open/indice:rotate-90 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          Nesta página
+        </summary>
+        <nav data-indice aria-label="Nesta página" class="grid gap-2 pb-3 pt-1 text-xs">
+          <ul class="grid border-l border-border">
+            <li><a href="#o-que-faz" class="-ml-px block border-l border-transparent py-1 pl-3 leading-5 text-pretty text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-foreground aria-[current=location]:text-foreground motion-reduce:transition-none">O que faz</a></li>
+            <li><a href="#como-usar" class="-ml-px block border-l border-transparent py-1 pl-3 leading-5 text-pretty text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-foreground aria-[current=location]:text-foreground motion-reduce:transition-none">Como usar</a></li>
+            <li><a href="#historico" class="-ml-px block border-l border-transparent py-1 pl-3 leading-5 text-pretty text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-foreground aria-[current=location]:text-foreground motion-reduce:transition-none">Histórico</a></li>
+            <li><a href="#privacidade" class="-ml-px block border-l border-transparent py-1 pl-3 leading-5 text-pretty text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-foreground aria-[current=location]:text-foreground motion-reduce:transition-none">Privacidade</a></li>
+            <li><a href="#atalhos" class="-ml-px block border-l border-transparent py-1 pl-3 leading-5 text-pretty text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-foreground aria-[current=location]:text-foreground motion-reduce:transition-none">Atalhos</a></li>
+            <li><a href="#limites" class="-ml-px block border-l border-transparent py-1 pl-3 leading-5 text-pretty text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-foreground aria-[current=location]:text-foreground motion-reduce:transition-none">Limites</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <section aria-labelledby="o-que-faz" class="mt-12 first-of-type:mt-10">
+        <div class="group flex items-baseline gap-1.5">
+          <h2 id="o-que-faz" class="scroll-mt-6 text-xl leading-7 font-semibold tracking-[-0.018em] text-foreground">O que faz</h2>
+          <a href="#o-que-faz" data-slot="ancora-secao" aria-label="Link para a seção O que faz" class="flex size-6 items-center justify-center self-center rounded-md text-muted-foreground opacity-0 outline-none transition-opacity group-hover:opacity-100 hover:bg-muted hover:text-foreground focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:hidden"><svg class="lucide lucide-link size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+        </div>
+        <div class="prosa-doc mt-3">
+          <p>Muitos sites pedem, além da senha, um código que muda a cada 30 segundos. Esse código sai de uma chave secreta que o site mostra quando você ativa a verificação em duas etapas (2FA).</p>
+          <p>Esta página faz a mesma conta que um aplicativo autenticador: você informa a chave e recebe o código do momento.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="como-usar" class="mt-12 first-of-type:mt-10">
+        <div class="group flex items-baseline gap-1.5">
+          <h2 id="como-usar" class="scroll-mt-6 text-xl leading-7 font-semibold tracking-[-0.018em] text-foreground">Como usar</h2>
+          <a href="#como-usar" data-slot="ancora-secao" aria-label="Link para a seção Como usar" class="flex size-6 items-center justify-center self-center rounded-md text-muted-foreground opacity-0 outline-none transition-opacity group-hover:opacity-100 hover:bg-muted hover:text-foreground focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:hidden"><svg class="lucide lucide-link size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+        </div>
+        <div class="prosa-doc mt-3">
+          <ol>
+            <li>Cole a chave secreta que o site mostrou ao ativar o 2FA. Espaços são ignorados.</li>
+            <li>Dê um nome, se quiser, para achar a chave depois no histórico.</li>
+            <li>Toque em <strong>Gerar código</strong>.</li>
+            <li>Use o código antes de o tempo acabar. Ele se renova sozinho a cada 30 segundos.</li>
+          </ol>
+          <p>Também dá para colar um link <code>otpauth://</code>, o endereço que fica dentro do QR Code de configuração. A página separa a chave e o nome sozinha.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="historico" class="mt-12 first-of-type:mt-10">
+        <div class="group flex items-baseline gap-1.5">
+          <h2 id="historico" class="scroll-mt-6 text-xl leading-7 font-semibold tracking-[-0.018em] text-foreground">Histórico</h2>
+          <a href="#historico" data-slot="ancora-secao" aria-label="Link para a seção Histórico" class="flex size-6 items-center justify-center self-center rounded-md text-muted-foreground opacity-0 outline-none transition-opacity group-hover:opacity-100 hover:bg-muted hover:text-foreground focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:hidden"><svg class="lucide lucide-link size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+        </div>
+        <div class="prosa-doc mt-3">
+          <p>Cada chave usada fica guardada neste navegador, até as 20 mais recentes, com o código sempre atualizado. Usar a mesma chave de novo não duplica o item: ele sobe para o topo.</p>
+          <dl data-slot="tabela-doc" class="border-t border-border text-sm leading-[1.375rem]">
+            <div class="grid gap-y-0.5 border-b border-border py-3 sm:gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="font-medium text-balance text-foreground">Copiar código</dt>
+              <dd class="text-pretty text-texto-prosa">Toque no código do item.</dd>
+            </div>
+            <div class="grid gap-y-0.5 border-b border-border py-3 sm:gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="font-medium text-balance text-foreground">Copiar chave</dt>
+              <dd class="text-pretty text-texto-prosa">No menu <strong>Mais ações</strong> (três pontos) da linha. Fica desativado quando a chave está oculta.</dd>
+            </div>
+            <div class="grid gap-y-0.5 border-b border-border py-3 sm:gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="font-medium text-balance text-foreground">Editar nome</dt>
+              <dd class="text-pretty text-texto-prosa">No menu <strong>Mais ações</strong>, ou toque no nome. <kbd class="tecla">Enter</kbd> salva e <kbd class="tecla">Esc</kbd> cancela.</dd>
+            </div>
+            <div class="grid gap-y-0.5 border-b border-border py-3 sm:gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="font-medium text-balance text-foreground">Excluir</dt>
+              <dd class="text-pretty text-texto-prosa">No menu <strong>Mais ações</strong>. O item some na hora. Por alguns segundos dá para desfazer.</dd>
+            </div>
+            <div class="grid gap-y-0.5 border-b border-border py-3 sm:gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="font-medium text-balance text-foreground">Ocultar a chave</dt>
+              <dd class="text-pretty text-texto-prosa">Desmarque a opção de mostrar a chave no histórico antes de gerar. A chave continua guardada, só não aparece na tela.</dd>
+            </div>
+            <div class="grid gap-y-0.5 border-b border-border py-3 sm:gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="font-medium text-balance text-foreground">Ocultar tudo</dt>
+              <dd class="text-pretty text-texto-prosa">O botão do olho, no alto da página, troca códigos e chaves por pontos. Copiar continua funcionando.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section aria-labelledby="privacidade" class="mt-12 first-of-type:mt-10">
+        <div class="group flex items-baseline gap-1.5">
+          <h2 id="privacidade" class="scroll-mt-6 text-xl leading-7 font-semibold tracking-[-0.018em] text-foreground">Privacidade</h2>
+          <a href="#privacidade" data-slot="ancora-secao" aria-label="Link para a seção Privacidade" class="flex size-6 items-center justify-center self-center rounded-md text-muted-foreground opacity-0 outline-none transition-opacity group-hover:opacity-100 hover:bg-muted hover:text-foreground focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:hidden"><svg class="lucide lucide-link size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+        </div>
+        <div class="prosa-doc mt-3">
+          <p>A conta é feita no seu navegador. A chave e os códigos não são enviados a lugar nenhum, e a página bloqueia qualquer recurso de fora.</p>
+          <div data-slot="nota-doc" role="note" class="flex gap-3 rounded-lg bg-muted/60 px-4 py-3 text-sm leading-[1.375rem] text-texto-prosa">
+            <svg class="lucide lucide-triangle-alert mt-[3px] size-4 shrink-0 text-atencao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <div class="min-w-0 text-pretty">A chave secreta fica guardada neste navegador sem senha. Quem usar este navegador consegue gerar os mesmos códigos. Use só no seu próprio aparelho e apague os dados ao terminar num computador compartilhado.</div>
+          </div>
+          <p>Para apagar tudo, use <strong>Apagar dados salvos</strong> no rodapé da ferramenta. A escolha de tema continua.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="atalhos" class="mt-12 first-of-type:mt-10">
+        <div class="group flex items-baseline gap-1.5">
+          <h2 id="atalhos" class="scroll-mt-6 text-xl leading-7 font-semibold tracking-[-0.018em] text-foreground">Atalhos</h2>
+          <a href="#atalhos" data-slot="ancora-secao" aria-label="Link para a seção Atalhos" class="flex size-6 items-center justify-center self-center rounded-md text-muted-foreground opacity-0 outline-none transition-opacity group-hover:opacity-100 hover:bg-muted hover:text-foreground focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:hidden"><svg class="lucide lucide-link size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+        </div>
+        <div class="prosa-doc mt-3">
+          <dl data-slot="tabela-doc" class="border-t border-border text-sm leading-[1.375rem]">
+            <div class="grid gap-y-0.5 border-b border-border py-3 sm:gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="font-medium text-balance text-foreground"><kbd class="tecla">Enter</kbd></dt>
+              <dd class="text-pretty text-texto-prosa">Em qualquer campo, gera o código.</dd>
+            </div>
+            <div class="grid gap-y-0.5 border-b border-border py-3 sm:gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="font-medium text-balance text-foreground"><kbd class="tecla">Esc</kbd></dt>
+              <dd class="text-pretty text-texto-prosa">Cancela a edição de um nome e fecha menus.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section aria-labelledby="limites" class="mt-12 first-of-type:mt-10">
+        <div class="group flex items-baseline gap-1.5">
+          <h2 id="limites" class="scroll-mt-6 text-xl leading-7 font-semibold tracking-[-0.018em] text-foreground">Limites</h2>
+          <a href="#limites" data-slot="ancora-secao" aria-label="Link para a seção Limites" class="flex size-6 items-center justify-center self-center rounded-md text-muted-foreground opacity-0 outline-none transition-opacity group-hover:opacity-100 hover:bg-muted hover:text-foreground focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:hidden"><svg class="lucide lucide-link size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+        </div>
+        <div class="prosa-doc mt-3">
+          <dl data-slot="tabela-doc" class="border-t border-border text-sm leading-[1.375rem]">
+            <div class="grid gap-y-0.5 border-b border-border py-3 sm:gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="font-medium text-balance text-foreground">Tipo de código</dt>
+              <dd class="text-pretty text-texto-prosa">Só o padrão mais comum: 6 dígitos que mudam a cada 30 segundos. Códigos de 8 dígitos, por contador ou de serviços com formato próprio não funcionam.</dd>
+            </div>
+            <div class="grid gap-y-0.5 border-b border-border py-3 sm:gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="font-medium text-balance text-foreground">Chave</dt>
+              <dd class="text-pretty text-texto-prosa">Letras de A a Z e números de 2 a 7, até 64 caracteres.</dd>
+            </div>
+            <div class="grid gap-y-0.5 border-b border-border py-3 sm:gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="font-medium text-balance text-foreground">Relógio</dt>
+              <dd class="text-pretty text-texto-prosa">O código depende da hora do aparelho. Se o site recusar um código certo, confira se o relógio está ajustado.</dd>
+            </div>
+            <div class="grid gap-y-0.5 border-b border-border py-3 sm:gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="font-medium text-balance text-foreground">Histórico</dt>
+              <dd class="text-pretty text-texto-prosa">20 itens. O mais antigo sai quando entra um novo.</dd>
+            </div>
+            <div class="grid gap-y-0.5 border-b border-border py-3 sm:gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <dt class="font-medium text-balance text-foreground">Cópia reserva</dt>
+              <dd class="text-pretty text-texto-prosa">Não há. Se os dados do navegador forem apagados, as chaves somem. Guarde as chaves também em outro lugar seguro.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <footer data-slot="fim-doc" class="mt-12 border-t border-border pt-6">
+        <nav aria-label="Outras páginas" class="grid grid-cols-2 gap-6">
+          <a href="../" rel="prev" class="link-discreto group grid min-h-14 min-w-0 content-start gap-0.5 py-2">
+            <span class="inline-flex items-center gap-1 text-ui leading-5"><svg class="lucide lucide-arrow-left size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Voltar</span>
+            <span class="max-w-full text-[0.9375rem] leading-[1.375rem] font-medium text-balance text-foreground">Gerador de código 2FA</span>
+          </a>
+        </nav>
+        <p class="mt-10 text-xs leading-5 text-muted-foreground tabular-nums">Atualizado em 08/12/2026</p>
+      </footer>
+    </article>
+
+    <aside class="ml-auto hidden w-48 shrink-0 xl:block">
+      <nav data-indice aria-labelledby="indiceTitulo" class="sticky top-8 grid gap-2 text-xs">
+        <p id="indiceTitulo" class="font-medium text-foreground">Nesta página</p>
+        <ul class="grid border-l border-border">
+          <li><a href="#o-que-faz" class="-ml-px block border-l border-transparent py-1 pl-3 leading-5 text-pretty text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-foreground aria-[current=location]:text-foreground motion-reduce:transition-none">O que faz</a></li>
+          <li><a href="#como-usar" class="-ml-px block border-l border-transparent py-1 pl-3 leading-5 text-pretty text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-foreground aria-[current=location]:text-foreground motion-reduce:transition-none">Como usar</a></li>
+          <li><a href="#historico" class="-ml-px block border-l border-transparent py-1 pl-3 leading-5 text-pretty text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-foreground aria-[current=location]:text-foreground motion-reduce:transition-none">Histórico</a></li>
+          <li><a href="#privacidade" class="-ml-px block border-l border-transparent py-1 pl-3 leading-5 text-pretty text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-foreground aria-[current=location]:text-foreground motion-reduce:transition-none">Privacidade</a></li>
+          <li><a href="#atalhos" class="-ml-px block border-l border-transparent py-1 pl-3 leading-5 text-pretty text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-foreground aria-[current=location]:text-foreground motion-reduce:transition-none">Atalhos</a></li>
+          <li><a href="#limites" class="-ml-px block border-l border-transparent py-1 pl-3 leading-5 text-pretty text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-foreground aria-[current=location]:text-foreground motion-reduce:transition-none">Limites</a></li>
+        </ul>
+      </nav>
+    </aside>
+    </div>
+  </main>
+
+  <!-- molde: rodapé (docs) -->
+  <footer class="border-t pb-[env(safe-area-inset-bottom)] text-muted-foreground">
+    <div class="casca grid grid-cols-2 gap-x-8 gap-y-10 pb-12 pt-10 text-ui sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-x-16">
+      <div class="col-span-2 min-w-0 sm:col-span-1">
+        <a href="https://euoryan.com/" class="-m-1 inline-flex h-7 items-center gap-2.5 rounded-md p-1 text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50" aria-label="euoryan, página inicial">
+          <svg viewBox="0 0 150.83 56" class="block h-4 w-auto fill-current" aria-hidden="true" focusable="false"><path d="M33.09 55.98Q29.92 55.98 27.92 53.71Q25.92 51.45 25.99 47.37L26.07 38.98Q26.14 34.9 25.61 32.78Q25.08 30.67 23.65 29.91Q22.21 29.16 19.42 29.16Q17.76 29.16 16.96 29.76Q16.17 30.37 15.87 31.65L11.48 50.01Q11.11 51.6 11.56 52.2Q12.01 52.81 13.9 53.11L17.23 53.56Q18.28 53.64 18.28 54.39Q18.28 55.3 17.08 55.3H1.06Q0 55.3 0 54.54Q0 53.71 1.51 53.49L3.02 53.26Q4.68 53.03 5.33 52.47Q5.97 51.9 6.27 50.31L16.55 5.89Q16.92 4.3 16.55 3.77Q16.17 3.24 14.66 2.94L13.15 2.64Q12.16 2.41 12.16 1.81Q12.16 0.9 13.52 0.9H28.86Q33.32 0.9 36.27 2.49Q39.21 4.07 40.69 6.72Q42.16 9.36 42.16 12.54Q42.16 16.54 40.12 19.79Q38.08 23.04 34.79 25.27Q31.51 27.5 27.73 28.55Q27.28 28.63 27.24 28.97Q27.2 29.31 27.65 29.54Q29.77 30.67 30.52 32.71Q31.28 34.75 31.28 38.15V45.86Q31.28 50.01 32.19 51.56Q33.09 53.11 34.68 53.11Q35.28 53.11 35.74 52.92Q36.19 52.73 36.95 52.2Q37.55 51.67 38.04 51.9Q38.53 52.13 38.53 52.73Q38.53 53.79 36.95 54.88Q35.36 55.98 33.09 55.98ZM22.06 27.27Q25.84 27.27 29.16 25.23Q32.49 23.19 34.57 19.71Q36.64 16.24 36.64 11.93Q36.64 7.7 34.57 5.24Q32.49 2.79 27.35 2.79Q22.52 2.79 21.76 5.81L17.76 23.11Q16.77 27.27 22.06 27.27Z"/><path d="M46.79 35.73Q46.03 35.73 46.18 34.98L46.41 33.92Q46.56 33.16 47.39 33.16H87.51Q88.19 33.16 88.04 33.92L87.82 34.98Q87.66 35.73 86.91 35.73Z"/><path d="M95.13 55.3Q94.07 55.3 94.07 54.54Q94.07 53.71 95.58 53.49L97.09 53.26Q98.75 53.03 99.36 52.47Q99.96 51.9 100.34 50.31L110.62 5.89Q110.99 4.38 110.62 3.81Q110.24 3.24 108.73 2.94L107.22 2.64Q106.23 2.41 106.23 1.81Q106.23 0.9 107.59 0.9H122.03Q127.09 0.9 130.26 3.7Q133.43 6.49 133.43 10.95Q133.43 15.18 130.41 18.96Q127.39 22.74 122.33 24.47Q121.95 24.55 121.95 24.81Q121.95 25.08 122.33 25.23Q126.26 26.66 128.3 29.84Q130.34 33.01 130.34 37.24Q130.34 42.23 127.69 46.35Q125.05 50.46 120.55 52.88Q116.06 55.3 110.54 55.3ZM115.83 24.25Q119.15 24.25 121.91 22.51Q124.67 20.77 126.33 17.79Q127.99 14.8 127.99 11.25Q127.99 7.25 125.99 5.02Q123.99 2.79 120.44 2.79Q116.51 2.79 115.83 5.81L112.58 20.09Q112.05 22.36 112.81 23.3Q113.56 24.25 115.83 24.25ZM110.77 53.41Q114.77 53.41 117.95 51.26Q121.12 49.1 122.97 45.33Q124.82 41.55 124.82 36.86Q124.82 31.73 122.44 28.93Q120.06 26.14 115.75 26.14Q111.07 26.14 110.24 30.14L106.08 48.2Q104.87 53.41 110.77 53.41Z"/><circle cx="142.43" cy="47.5" r="7.45" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M143.21 52.3Q141.96 52.3 141.02 51.7Q140.08 51.1 139.57 50.02Q139.05 48.94 139.05 47.45Q139.05 46.03 139.62 44.95Q140.18 43.88 141.14 43.29Q142.09 42.7 143.26 42.7Q143.95 42.7 144.47 42.8Q145 42.89 145.4 43.05Q145.6 43.14 145.6 43.32L145.66 45.3Q145.66 45.52 145.45 45.52Q145.27 45.52 145.22 45.35L145.05 44.87Q144.69 43.86 144.23 43.47Q143.76 43.08 143.12 43.08Q141.94 43.08 141.15 44.2Q140.37 45.32 140.37 47.45Q140.37 48.91 140.77 49.91Q141.16 50.91 141.8 51.42Q142.43 51.92 143.14 51.92Q143.9 51.92 144.36 51.56Q144.83 51.2 145.15 50.16L145.35 49.52Q145.4 49.33 145.62 49.35Q145.81 49.38 145.81 49.57L145.74 51.68Q145.74 51.86 145.52 51.95Q145.12 52.11 144.57 52.2Q144.02 52.3 143.21 52.3Z"/></svg>
+          <span class="text-muted-foreground/50" aria-hidden="true">/</span>
+          <span class="font-medium" aria-hidden="true">2fa</span>
+        </a>
+        <p class="mt-4 min-[380px]:whitespace-nowrap">Dados salvos só no navegador · histórico dos últimos 20</p>
+        <p class="mt-2.5">© <span id="anoAtual">2026</span> euoryan</p>
+      </div>
+      <nav aria-label="Links do 2fa" class="col-span-2 grid grid-cols-subgrid">
+        <div class="min-w-0">
+          <p id="rodape-recursos" class="font-medium text-foreground">Recursos</p>
+          <ul aria-labelledby="rodape-recursos" class="mt-4 grid justify-items-start gap-2.5">
+            <li><span aria-current="page" class="text-foreground/70">Documentação</span></li>
+            <li><a class="link-discreto" href="https://github.com/euoryan/2fa" rel="noopener">Código no GitHub</a></li>
+            <li><a class="link-discreto" href="https://euoryan.com/contato/">Contato</a></li>
+          </ul>
+        </div>
+        <div class="min-w-0">
+          <p id="rodape-legal" class="font-medium text-foreground">Legal</p>
+          <ul aria-labelledby="rodape-legal" class="mt-4 grid justify-items-start gap-2.5">
+            <li><a class="link-discreto" href="https://euoryan.com/politica/">Privacidade</a></li>
+            <li><a class="link-discreto" href="https://euoryan.com/termos/">Termos</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

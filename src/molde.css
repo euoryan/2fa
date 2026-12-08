@@ -1,0 +1,1270 @@
+/* Componentes do molde de ferramenta avulsa, com as medidas e cores do Pegasus (src/components/ui). */
+
+/* O molde entrega todas as variantes, mesmo as que a ferramenta ainda não usa. */
+@source inline("btn btn-{primario,contorno,secundario,fantasma,destrutivo,sm,xs,icone,icone-sm,icone-xs}");
+@source inline("casca grade-ferramenta acoes-cartao acoes-direita acoes-linha cartao-pareado parear dialogo-cabeca dialogo-fechar pixelado rolagem vazio vazio-{icone,titulo,descricao} selo selo-{secundario,contorno,destrutivo} tecla progresso alternar alternar-{sm,icone} entra");
+
+@utility text-ui {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  letter-spacing: -0.008em;
+}
+
+/* CabecalhoPagina: título de 19 px numa faixa de 32 e descrição de uma linha. */
+@utility titulo-pagina {
+  display: flex;
+  min-width: 0;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@utility descricao-pagina {
+  overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--muted-foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Iconografia do Pegasus (globals.css, RYA-246): todo ícone é Lucide 1.68 com a classe `lucide`. O traço fica em 1,33 px
+   na tela em qualquer caixa (non-scaling-stroke) e o desenho ocupa 7/8 da caixa, centrado; a caixa (size-*) não muda. */
+:root {
+  --icone-escala: 0.875;
+  --icone-traco-px: 1.3333;
+  --icone-vetor: non-scaling-stroke;
+}
+:is(svg.lucide:not([stroke-width]), svg.lucide[stroke-width="2"]) {
+  stroke-width: calc(var(--icone-traco-px) * 1px);
+}
+:is(svg.lucide:not([stroke-width]), svg.lucide[stroke-width="2"]) * {
+  vector-effect: var(--icone-vetor);
+}
+:is(svg.lucide:not([stroke-width]), svg.lucide[stroke-width="2"]) > * {
+  scale: var(--icone-escala);
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+/* Button: variantes e tamanhos de button.tsx. O fundo não passa por baixo da borda de 1 px (bg-clip-padding). */
+@utility btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 2rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  letter-spacing: -0.008em;
+  font-weight: 500;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 150ms, color 150ms;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  box-shadow: var(--sombra, 0 0 #0000);
+  --anel: color-mix(in oklab, var(--ring) 50%, transparent);
+  & svg:not([class*='size-']) {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+  &:focus-visible {
+    border-color: var(--borda-foco, var(--ring));
+    box-shadow: 0 0 0 3px var(--anel), var(--sombra, 0 0 #0000);
+  }
+  &:disabled,
+  &[aria-disabled=true] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  &[aria-busy=true] {
+    cursor: progress;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@utility btn-primario {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  --sombra: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(0 0 0 / 0.08);
+  &:hover {
+    background-color: color-mix(in oklch, var(--primary) 88%, var(--background));
+  }
+  &:active {
+    background-color: color-mix(in oklch, var(--primary) 82%, var(--primary-foreground));
+  }
+}
+
+@utility btn-contorno {
+  border-color: var(--input);
+  --sombra: 0 1px rgb(0 0 0 / 0.05);
+  background-color: var(--fundo-contorno, var(--background));
+  color: var(--foreground);
+  &:hover,
+  &[aria-expanded=true] {
+    background-color: var(--muted);
+  }
+  &:active {
+    background-color: color-mix(in oklch, var(--muted), var(--foreground) 8%);
+  }
+  [data-theme=dark] & {
+    --fundo-contorno: color-mix(in oklch, var(--background), white 5%);
+  }
+}
+
+@utility btn-secundario {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+  &:hover {
+    background-color: color-mix(in oklch, var(--secondary), var(--foreground) 6%);
+  }
+  &:active {
+    background-color: color-mix(in oklch, var(--secondary), var(--foreground) 10%);
+  }
+}
+
+@utility btn-fantasma {
+  color: var(--muted-foreground);
+  &:hover,
+  &[aria-expanded=true] {
+    background-color: var(--muted);
+    color: var(--foreground);
+  }
+  &:active {
+    background-color: color-mix(in oklch, var(--muted), var(--foreground) 8%);
+  }
+}
+
+@utility btn-destrutivo {
+  background-color: color-mix(in oklch, var(--background), var(--destructive) 10%);
+  color: var(--acao-perigosa);
+  --anel: color-mix(in oklab, var(--destructive) 30%, transparent);
+  --borda-foco: var(--destructive);
+  &:hover {
+    background-color: color-mix(in oklch, var(--background), var(--destructive) 17%);
+  }
+  &:active {
+    background-color: color-mix(in oklch, var(--background), var(--destructive) 22%);
+  }
+  [data-theme=dark] & {
+    background-color: color-mix(in oklch, var(--background), var(--destructive) 17%);
+  }
+  [data-theme=dark] &:hover {
+    background-color: color-mix(in oklch, var(--background), var(--destructive) 23%);
+  }
+  [data-theme=dark] &:active {
+    background-color: color-mix(in oklch, var(--background), var(--destructive) 26%);
+  }
+}
+
+@utility btn-sm {
+  height: 1.75rem;
+  line-height: inherit;
+  border-radius: min(var(--radius-md), 10px);
+  @media (pointer: coarse) {
+    height: 2rem;
+  }
+}
+
+@utility btn-xs {
+  height: 1.5rem;
+  gap: 0.25rem;
+  padding-inline: 0.5rem;
+  border-radius: min(var(--radius-md), 10px);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  & svg:not([class*='size-']) {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+  @media (pointer: coarse) {
+    height: 1.75rem;
+  }
+}
+
+@utility btn-icone {
+  width: 2rem;
+  padding-inline: 0;
+  & svg:not([class*='size-']) {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/* icon-sm fica em 36 no toque (pointer-coarse:size-9 do Pegasus); icon-xs em 28. */
+@utility btn-icone-sm {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding-inline: 0;
+  border-radius: min(var(--radius-md), 10px);
+  & svg:not([class*='size-']) {
+    width: 1rem;
+    height: 1rem;
+  }
+  @media (pointer: coarse) {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+
+@utility btn-icone-xs {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: 0;
+  border-radius: min(var(--radius-md), 10px);
+  & svg:not([class*='size-']) {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+  @media (pointer: coarse) {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+/* Input: 16 px de fonte abaixo de 768 px para o iPhone não aproximar a tela. */
+@utility campo {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 2rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--foreground);
+  box-shadow: inset 0 0 0 1px var(--input);
+  font-size: 1rem;
+  transition: box-shadow 150ms;
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+  &:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--ring), 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  &[aria-invalid=true] {
+    box-shadow: inset 0 0 0 1px var(--destructive), 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  }
+  [data-theme=dark] & {
+    background-color: color-mix(in oklch, var(--input) 25%, transparent);
+  }
+  @media (width >= 48rem) {
+    font-size: 0.8125rem;
+    letter-spacing: -0.006em;
+  }
+}
+
+@utility campo-select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6' transform='translate(1.5 1.5) scale(.875)' stroke-width='2.2857'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1rem;
+}
+
+@utility rotulo {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+@utility dica {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted-foreground);
+}
+
+@utility erro-campo {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--destructive);
+  &:empty {
+    display: none;
+  }
+}
+
+@utility campo-bloco {
+  min-width: 0;
+  & .erro-campo:not(:empty) + .dica {
+    display: none;
+  }
+}
+
+@utility pilha {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* TabsList, para todo "escolher 1 de N". 36 px no toque (pointer-coarse:h-9 do Pegasus). */
+@utility abas {
+  display: inline-flex;
+  width: fit-content;
+  height: 2rem;
+  align-items: center;
+  padding: 3px;
+  @media (pointer: coarse) {
+    height: 2.25rem;
+  }
+  border-radius: var(--radius-lg);
+  background-color: var(--muted);
+  /* O muted-foreground puro dá 4,3:1 sobre o trilho. */
+  color: color-mix(in oklch, var(--muted-foreground), var(--foreground) 18%);
+  & > * {
+    display: inline-flex;
+    height: 100%;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    letter-spacing: -0.008em;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+    transition: color 150ms, background-color 150ms;
+  }
+  & > *:hover {
+    color: var(--foreground);
+  }
+  & > *:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  & > [aria-selected=true],
+  & > [aria-checked=true] {
+    background-color: var(--background);
+    color: var(--foreground);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  }
+  [data-theme=dark] & > [aria-selected=true],
+  [data-theme=dark] & > [aria-checked=true] {
+    box-shadow: inset 0 0 0 1px var(--input);
+  }
+}
+
+@utility abas-cheias {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+/* Card e Secao: faixas de 57 px (12 + 32 + 12 + borda). */
+@utility cartao {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 0 0 1px var(--border);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  letter-spacing: -0.008em;
+}
+
+@utility cartao-cabeca {
+  min-height: 3.5625rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+@utility cartao-titulo {
+  font-size: 0.9375rem;
+  line-height: 1.375;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+@utility cartao-pe {
+  min-height: 3.5625rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+  background-color: color-mix(in oklch, var(--muted) 50%, transparent);
+}
+
+/* InputGroup para arquivo: botão xs, nome truncado e remover icon-xs dentro de uma caixa de 32 px. */
+@utility caixa-arquivo {
+  display: flex;
+  height: 2rem;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.25rem;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--input);
+  font-size: 0.8125rem;
+  [data-theme=dark] & {
+    background-color: color-mix(in oklch, var(--input) 25%, transparent);
+  }
+}
+
+/* Amostra de cor: o input nativo fica por cima, invisível, para abrir o seletor do sistema. */
+@utility cor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--input);
+  cursor: pointer;
+  &:hover {
+    background-color: var(--muted);
+  }
+  &:focus-within {
+    box-shadow: inset 0 0 0 1px var(--ring), 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  & > span {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.15);
+  }
+  [data-theme=dark] & > span {
+    box-shadow: 0 0 0 1px oklch(1 0 0 / 0.35);
+  }
+  & input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+@utility link {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklch, var(--foreground) 25%, transparent);
+  text-underline-offset: 3px;
+  border-radius: 2px;
+  cursor: pointer;
+  outline: none;
+  transition: text-decoration-color 150ms;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+}
+
+@utility link-discreto {
+  color: var(--muted-foreground);
+  border-radius: calc(var(--radius-md) - 2px);
+  outline: none;
+  transition: color 140ms;
+  &:hover,
+  &:focus-visible {
+    color: var(--foreground);
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+}
+
+/* ---- v2: casca, grade, rolagem, vazio, selo, tecla, progresso, alternar e entrada ---- */
+
+/* Casca única das 4 ferramentas: 1152 px (1088 úteis em 1280), 358 úteis em 390. */
+@utility casca {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Duas colunas alinhadas pelo topo; a proporção é da ferramenta (lg:grid-cols-[...]). */
+@utility grade-ferramenta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+/* Grupo de ações (R8.8, MOLDE-v2.md "Grupo de ações"). No pé do cartão ou do diálogo: botões de 32 px de largura igual
+   entre as bordas do conteúdo que exportam, gap 8, secundário (contorno) antes do primário. Com conteúdo largo,
+   acoes-direita encosta o grupo à direita com botões de 9rem a partir de 640 px. */
+@utility acoes-cartao {
+  display: flex;
+  width: 100%;
+  gap: 0.5rem;
+  & > .btn {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+}
+
+@utility acoes-direita {
+  @media (width >= 40rem) {
+    justify-content: flex-end;
+    & > .btn {
+      flex: 0 0 9rem;
+    }
+  }
+}
+
+/* Copiar → copiado: com data-copiado (2 s), o botão troca o ícone copy pelo check (.icone-copiado). */
+.btn > .icone-copiado,
+.btn[data-copiado] > .lucide-copy {
+  display: none;
+}
+.btn[data-copiado] > .icone-copiado {
+  display: block;
+}
+
+/* Ações de linha: só ícones (btn-fantasma btn-icone-sm, 28/32 px) numa linha, no fim e no centro vertical da linha,
+   gap 4, na ordem obter (baixar, copiar) → editar → excluir. */
+@utility acoes-linha {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Pareamento vertical sem JS: a coluna de referência dita a altura e a pareada rola por dentro (Δ = 0 px). */
+@utility cartao-pareado {
+  display: flex;
+  flex-direction: column;
+  & .rolagem:has(> ul > .vazio) {
+    display: flex;
+    flex-direction: column;
+  }
+  & .rolagem > ul:has(> .vazio) {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+  & .vazio {
+    flex: 1 1 auto;
+  }
+}
+
+/* Aplicado com variante de breakpoint (lg:parear ou min-[70rem]:parear) onde a grade abre em 2 colunas. */
+@utility parear {
+  align-self: stretch;
+  height: 0;
+  min-height: 100%;
+  & .rolagem {
+    flex: 1 1 0%;
+    min-height: 0;
+    max-height: none;
+    height: auto;
+  }
+}
+
+/* Diálogo canônico (RYA-181): cabeçalho próprio com botão fechar fora do conteúdo. */
+@utility dialogo-cabeca {
+  position: relative;
+  display: flex;
+  min-height: 3.25rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.875rem 2.75rem 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+@utility dialogo-fechar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+@utility pixelado {
+  image-rendering: pixelated;
+}
+
+/* ScrollArea: rolagem interna fina com trilho transparente e polegar na cor da borda. */
+@utility rolagem {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  outline: none;
+  &:focus-visible {
+    box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+}
+
+/* Empty: ícone 32 em muted, título 13/600, descrição 12 relaxada. */
+@utility vazio {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@utility vazio-icone {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--muted);
+  color: var(--foreground);
+  & svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+@utility vazio-titulo {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@utility vazio-descricao {
+  max-width: 24rem;
+  font-size: 0.75rem;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+}
+
+/* Badge: 20 px, pílula, 12/500. Padrão em primary; variantes secundário, contorno e destrutivo. */
+@utility selo {
+  display: inline-flex;
+  width: fit-content;
+  height: 1.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding-inline: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@utility selo-secundario {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+@utility selo-contorno {
+  border-color: var(--border);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+@utility selo-destrutivo {
+  background-color: color-mix(in oklch, var(--destructive) 10%, transparent);
+  color: var(--destructive);
+  [data-theme=dark] & {
+    background-color: color-mix(in oklch, var(--destructive) 20%, transparent);
+  }
+}
+
+/* Kbd: 20 px, 11/500, borda e muted. */
+@utility tecla {
+  display: inline-flex;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding-inline: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 4px);
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 500;
+  & svg:not([class*='size-']) {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Progress: trilho de 4 px em muted; o indicador é o filho, com --progresso de 0 a 1.
+   data-perigo pinta de destrutivo. A ferramenta pode trocar a duração (ex.: 1 s linear). */
+@utility progresso {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 0.25rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--muted);
+  & > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--primary);
+    transform-origin: left center;
+    transform: scaleX(var(--progresso, 0));
+    transition: transform var(--progresso-duracao, 200ms) var(--progresso-curva, ease-out), background-color 150ms;
+  }
+  &[data-perigo] > * {
+    background-color: var(--destructive);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & > * {
+      transition: none;
+    }
+  }
+}
+
+/* ToggleGroup variante contorno, unido: itens de 32 (alternar-sm: 28, 32 no toque).
+   Escolhido por aria-pressed=true (botões alternáveis) ou aria-checked=true (radiogroup + grupoDeOpcoes). */
+@utility alternar {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px rgb(0 0 0 / 0.05);
+  & > * {
+    position: relative;
+    display: inline-flex;
+    height: 2rem;
+    min-width: 2rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding-inline: 0.625rem;
+    border: 1px solid var(--input);
+    border-radius: 0;
+    background-color: var(--fundo-alternar, var(--background));
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    letter-spacing: -0.008em;
+    font-weight: 500;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 150ms, color 150ms, border-color 150ms;
+  }
+  & > * + * {
+    margin-left: -1px;
+  }
+  & > :first-child {
+    border-top-left-radius: var(--radius-md);
+    border-bottom-left-radius: var(--radius-md);
+  }
+  & > :last-child {
+    border-top-right-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+  }
+  & > * svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+  & > *:hover {
+    z-index: 2;
+    background-color: color-mix(in oklch, var(--muted) 80%, var(--fundo-alternar, var(--background)));
+    color: var(--foreground);
+  }
+  & > *:active {
+    background-color: color-mix(in oklch, var(--muted), var(--foreground) 8%);
+  }
+  & > [aria-pressed=true],
+  & > [aria-checked=true] {
+    z-index: 1;
+    border-color: color-mix(in oklch, var(--foreground) 15%, transparent);
+    background-color: color-mix(in oklch, var(--muted), var(--foreground) 7%);
+    color: var(--foreground);
+  }
+  & > *:focus-visible {
+    z-index: 10;
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  & > *:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  [data-theme=dark] & {
+    --fundo-alternar: color-mix(in oklch, var(--background), white 5%);
+  }
+  [data-theme=dark] & > [aria-pressed=true],
+  [data-theme=dark] & > [aria-checked=true] {
+    border-color: oklch(1 0 0 / 0.15);
+    background-color: color-mix(in oklch, var(--muted), white 11%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & > * {
+      transition: none;
+    }
+  }
+}
+
+@utility alternar-sm {
+  & > * {
+    height: 1.75rem;
+    min-width: 1.75rem;
+  }
+  @media (pointer: coarse) {
+    & > * {
+      height: 2rem;
+      min-width: 2rem;
+    }
+  }
+}
+
+/* Itens só com ícone: quadrados (32, ou 28 com alternar-sm) e ícone de 16. */
+@utility alternar-icone {
+  & > * {
+    padding-inline: 0;
+  }
+  & > * svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/* Entrada curta de conteúdo novo (linha de histórico, resultado): 180 ms, sem deslocar o layout. */
+@utility entra {
+  animation: entra 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@layer components {
+  dialog.dialogo {
+    margin: auto;
+    width: calc(100% - 2rem);
+    max-width: 28rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: 0 0 0 1px var(--border), 0 16px 48px rgb(0 0 0 / 0.16);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+  }
+  [data-theme=dark] dialog.dialogo {
+    box-shadow: 0 0 0 1px oklch(1 0 0 / 0.1), 0 16px 48px rgb(0 0 0 / 0.55);
+  }
+  dialog.dialogo::backdrop {
+    background: rgb(0 0 0 / 0.4);
+  }
+  dialog.dialogo[open] {
+    animation: dialogo-entra 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .aviso {
+    position: fixed;
+    left: 50%;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 60;
+    translate: -50% 0;
+    display: flex;
+    max-width: calc(100vw - 2rem);
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: 0 0 0 1px var(--border), 0 8px 28px rgb(0 0 0 / 0.12);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    transition: opacity 160ms, translate 160ms;
+  }
+  [data-theme=dark] .aviso {
+    box-shadow: 0 0 0 1px oklch(1 0 0 / 0.1), 0 12px 32px rgb(0 0 0 / 0.52);
+  }
+  .aviso button {
+    border-radius: 4px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .aviso button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  .aviso:not([data-visivel]) {
+    opacity: 0;
+    translate: -50% 0.5rem;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  /* Tooltip (simples) do Pegasus, posicionado por iniciarDicas() em molde/ui.js. */
+  .dica-flutuante {
+    position: fixed;
+    z-index: 70;
+    top: 0;
+    left: 0;
+    width: max-content;
+    max-width: 20rem;
+    padding: 0.375rem 0.625rem;
+    border-radius: var(--radius-md);
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: 0 0 0 1px var(--border), 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    font-size: 0.75rem;
+    line-height: 1.375;
+    pointer-events: none;
+    animation: dica-abre 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-theme=dark] .dica-flutuante {
+    box-shadow: 0 0 0 1px oklch(1 0 0 / 0.1), 0 4px 12px rgb(0 0 0 / 0.4);
+  }
+  .dica-flutuante[hidden] {
+    display: none;
+  }
+
+  /* Movimento reduzido: animações e transições do molde viram troca direta. */
+  @media (prefers-reduced-motion: reduce) {
+    .menu,
+    dialog.dialogo[open],
+    .dica-flutuante {
+      animation: none;
+    }
+    .aviso {
+      transition: none;
+    }
+  }
+
+  .menu {
+    min-width: 8rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: 0 0 0 1px var(--border), 0 8px 28px rgb(0 0 0 / 0.12);
+    transform-origin: top right;
+    animation: menu-abre 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-theme=dark] .menu {
+    box-shadow: 0 0 0 1px oklch(1 0 0 / 0.1), 0 12px 32px rgb(0 0 0 / 0.52);
+  }
+  .menu > button {
+    display: flex;
+    width: 100%;
+    min-height: 1.75rem;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+    color: var(--popover-foreground);
+    cursor: pointer;
+    outline: none;
+  }
+  .menu > button svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--muted-foreground);
+  }
+  .menu > button:hover,
+  .menu > button:focus-visible {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .menu > button[aria-checked=true]::after {
+    content: "";
+    margin-left: auto;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background-color: var(--marca);
+  }
+  @media (pointer: coarse) {
+    .menu > button {
+      min-height: 2rem;
+    }
+  }
+
+  [data-icone-tema=dark],
+  [data-theme=dark] [data-icone-tema=light] {
+    display: none;
+  }
+  [data-theme=dark] [data-icone-tema=dark] {
+    display: block;
+  }
+}
+
+/* ---- docs-v1: menu do logo (menu-ajuda.tsx) e páginas de texto (pagina-doc.tsx, blocos-doc.tsx) do Pegasus ----
+   Cole no fim de src/molde.css, antes de `::view-transition-old(root)`. Igual nos 4 repositórios (cmp). */
+
+@source inline("link-texto prosa-doc");
+
+/* Link no meio do texto corrido (globals.css do Pegasus): azul do link, peso 600, sem sublinhado; hover no foreground. */
+@utility link-texto {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration-line: none;
+  border-radius: calc(var(--radius) - 4px);
+  outline: none;
+  transition: color 140ms ease-out;
+  &:hover {
+    color: var(--foreground);
+  }
+  &:focus-visible {
+    color: var(--foreground);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+}
+
+/* PROSA_DOC: corpo de 15/24 no tom texto-prosa, blocos a 16 px, h3 de 16 px, listas com marcador discreto. */
+@utility prosa-doc {
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  color: var(--texto-prosa);
+  & > * + * {
+    margin-top: 1rem;
+  }
+  & > p {
+    text-wrap: pretty;
+  }
+  & > :is(ul, ol):not([data-slot]) {
+    display: grid;
+    gap: 0.375rem;
+    padding-left: 1.25rem;
+  }
+  & > ul:not([data-slot]) {
+    list-style-type: disc;
+  }
+  & > ol:not([data-slot]) {
+    list-style-type: decimal;
+  }
+  & > :is(ul, ol):not([data-slot]) > li {
+    padding-left: 0.25rem;
+    text-wrap: pretty;
+  }
+  & > :is(ul, ol):not([data-slot]) > li::marker {
+    color: var(--muted-foreground);
+  }
+  & > h3 {
+    margin-top: 2rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.011em;
+    color: var(--foreground);
+  }
+  & > h3 + * {
+    margin-top: 0.5rem;
+  }
+  & strong {
+    font-weight: 500;
+    color: var(--foreground);
+  }
+  /* Nome de coluna, valor ou sinal que se digita: mono de 13 px numa pastilha discreta. */
+  & code {
+    padding: 0.0625rem 0.3125rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--foreground);
+  }
+  & a:not([data-slot]) {
+    color: var(--link);
+    font-weight: 600;
+    border-radius: calc(var(--radius) - 4px);
+    outline: none;
+    transition: color 140ms ease-out;
+  }
+  & a:not([data-slot]):hover,
+  & a:not([data-slot]):focus-visible {
+    color: var(--foreground);
+  }
+  & a:not([data-slot]):focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+}
+
+@layer components {
+  /* Itens que navegam: o menu do molde só estilizava <button>. Mesmas medidas (densidade compacta do Pegasus). */
+  .menu > a {
+    display: flex;
+    width: 100%;
+    min-height: 1.75rem;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+    color: var(--popover-foreground);
+    cursor: pointer;
+    outline: none;
+  }
+  .menu > a svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+  }
+  .menu > a:hover,
+  .menu > a:focus-visible,
+  .menu > a[aria-current=page] {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+  @media (pointer: coarse) {
+    .menu > a {
+      min-height: 2rem;
+    }
+  }
+
+  /* Densidade padrão do DropdownMenu do Pegasus (classeItemMenu): conteúdo com 6 px de recuo, item de 30 px,
+     13/20 médio, ícone de 16 px a 10 px do texto, que assume a cor do texto no destaque. Usada no menu do logo. */
+  .menu-padrao {
+    padding: 0.375rem;
+    transform-origin: top left;
+  }
+  .menu-padrao > :is(a, button) {
+    min-height: 1.875rem;
+    gap: 0.625rem;
+    padding: 0.3125rem 0.625rem;
+    line-height: 1.25rem;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .menu-padrao > :is(a, button) svg {
+    width: 1rem;
+    height: 1rem;
+    transition: color 100ms;
+  }
+  .menu-padrao > :is(a, button):is(:hover, :focus-visible, [aria-current=page]) svg {
+    color: currentColor;
+  }
+  @media (pointer: coarse) {
+    .menu-padrao > :is(a, button) {
+      min-height: 2.25rem;
+    }
+  }
+
+  /* DropdownMenuSeparator, DropdownMenuLabel, a lista de atalhos e o pé (nome e lema) do menu-ajuda. */
+  .menu-separador {
+    height: 1px;
+    margin: 0.375rem -0.375rem;
+    background-color: color-mix(in oklab, var(--border) 80%, transparent);
+  }
+  .menu-rotulo {
+    padding: 0.25rem 0.625rem;
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--muted-foreground);
+  }
+  .menu-atalhos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.375rem 0.75rem;
+    padding: 0.125rem 0.625rem 0.375rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+  .menu-atalhos dd {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .menu-pe {
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.25rem 0.625rem 0.375rem;
+  }
+  .menu-pe > :first-child {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+  .menu-pe > :last-child {
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    color: var(--muted-foreground);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes menu-abre {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-2px);
+  }
+}
+
+@keyframes dialogo-entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@keyframes dica-abre {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
